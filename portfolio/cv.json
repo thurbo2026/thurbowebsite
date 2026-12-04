@@ -1,0 +1,45 @@
+{
+  "beau": {
+    "naam": "Beau Schellevis",
+    "portret": "/img/beau-portret.jpg",
+    "intro_en": "My name is Beau Schellevis. In February 2025 I completed my BSc Architecture at TU Delft, followed by a five-month internship in the tender department of cepezed in Delft, where I learned a lot about the design process of tenders and a range of projects. In 2025–2026 I was the full-time treasurer of the 132nd board of D.B.S.G. Stylos, the study association of Architecture. Since September 2026 I have been following the MSc Architecture at TU Delft. Besides my studies I am interested in art, music, photography, good food and fine wines, and alongside my studies I have always worked in hospitality.",
+    "email": "beau.schellevis@gmail.com",
+    "website": "thurbo.nl",
+    "woonplaats_en": "Delft, the Netherlands",
+    "opleidingen": [
+      {"naam": "Technische Universiteit Delft", "periode": "Sep 2026 – present", "rol": "MSc Architecture", "regels": "Studio Urban Architecture"},
+      {"naam": "Technische Universiteit Delft", "periode": "Sep 2021 – Feb 2025", "rol": "BSc Architecture", "regels": "Average grade: 8.2\nMinor abroad in Copenhagen"},
+      {"naam": "University of Copenhagen", "periode": "Sep 2023 – Jan 2024", "rol": "Minor Urbanism at the Faculty of Landscape", "regels": "Average grade: 9.0\nTheories of Urban Design, Urban Ecosystems & Urbanism Studio"},
+      {"naam": "Rembrandt College", "periode": "Sep 2015 – May 2021", "rol": "VWO, profiles N&T and N&G", "regels": "Average grade: 7.4\nFree space: Fine Art & Art History"}
+    ],
+    "werk": [
+      {"naam": "cepezed", "periode": "Feb 2025 – Jun 2025", "rol": "Intern, tender department", "regels": "Tender projects such as a European School, an archive repository and an office building"},
+      {"naam": "Lakila Aperitivo", "periode": "Oct 2022 – 2026", "rol": "Shift leader, front of house", "regels": "Leading the team, hospitality, wine knowledge, cashing up"},
+      {"naam": "Restaurant 3 Zussen", "periode": "Oct 2019 – Aug 2022", "rol": "Waiter", "regels": "Hospitality, wine knowledge, cashing up"},
+      {"naam": "Tamminga IJs & Patisserie", "periode": "Jul 2018 – Jan 2020", "rol": "Sales assistant", "regels": "Direct sales, cleaning"}
+    ],
+    "nevenactiviteiten": [
+      {"naam": "Board 132 – D.B.S.G. Stylos", "periode": "2025 – 2026", "rol": "Treasurer", "regels": "Managing the finances and bookkeeping, and supporting committees in organising events"},
+      {"naam": "Exchange Committee", "periode": "2024 – 2025", "rol": "Chair", "regels": "Organising an exchange with architecture students in Barcelona: a study trip to Barcelona and a return visit to Delft"},
+      {"naam": "Business Tour Committee", "periode": "2023 – 2024", "rol": "Secretary", "regels": "Organising a networking event at which 30 students visit companies in the architecture sector"},
+      {"naam": "First-year introduction week", "periode": "2022 – 2023", "rol": "Commissioner, Logistics Day", "regels": "Organising the introduction week for all incoming first-year Architecture students at TU Delft"}
+    ],
+    "software": [
+      {"groep": "3D modelling", "naam": "Rhino", "niveau": 85},
+      {"groep": "3D modelling", "naam": "Grasshopper", "niveau": 40},
+      {"groep": "3D modelling", "naam": "ArchiCAD", "niveau": 25},
+      {"groep": "3D modelling", "naam": "SketchUp", "niveau": 65},
+      {"groep": "3D modelling", "naam": "AutoCAD", "niveau": 40},
+      {"groep": "Rendering", "naam": "Enscape", "niveau": 60},
+      {"groep": "Adobe Suite", "naam": "Illustrator", "niveau": 100},
+      {"groep": "Adobe Suite", "naam": "InDesign", "niveau": 90},
+      {"groep": "Adobe Suite", "naam": "Photoshop", "niveau": 10}
+    ],
+    "talen": [
+      {"naam": "Dutch", "niveau": 100, "label": "native"},
+      {"naam": "English", "niveau": 75, "label": "C1"},
+      {"naam": "German", "niveau": 55, "label": "B2"},
+      {"naam": "French", "niveau": 20, "label": "A2"}
+    ]
+  }
+}

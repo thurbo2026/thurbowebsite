@@ -36,6 +36,17 @@ Laat je een veld met EN leeg, dan wordt het vertaald. Elke zondagavond controlee
 
 Hulpmiddel: `python3 .github/scripts/vertaal.py --lijst` toont wat vertaald moet worden; `--zet bestand.json` zet de vertalingen erin. Optioneel kan het ook direct na opslaan via DeepL (secret `DEEPL_KEY`).
 
+## Portfolio (PDF)
+
+Een vierkante PDF-portfolio (30 x 30 cm, als spreads) die uit de site-inhoud wordt gemaakt.
+
+- **Wat erin komt:** vink in het beheerscherm bij een foto of tekening *In portfolio* aan (ook bij Ander Werk, voor de fotopagina). De volgorde in het beheerscherm is de volgorde in de PDF. Een project begint met de eerste aangevinkte foto; de rest wordt vanzelf over pagina's verdeeld (staande beelden naast elkaar, liggende groot op een rij).
+- **Tekst:** per project kun je een korte *Portfoliotekst EN* invullen; leeg = de Engelse projecttekst.
+- **Cv:** onderdeel *Portfolio-cv* in het beheerscherm (`portfolio/cv.json`). Telefoonnummer en geboortedatum staan daar bewust niet in, want deze repository is openbaar: zet ze als secret op GitHub (Settings > Secrets and variables > Actions: `BEAU_TELEFOON`, `BEAU_GEBOORTEDATUM`).
+- **Maken:** GitHub > Actions > *Portfolio maken* > *Run workflow*, kies wie, en klik op de groene knop. Na een paar minuten staat de PDF onderaan die run bij *Artifacts* (2 dagen bewaard). Dit werkt ook zonder Claude, ook op je telefoon in de browser.
+- **Lokaal:** `python3 portfolio/maak_portfolio.py --wie Beau --uit portfolio.pdf` (vraagt Python met Pillow en Google Chrome).
+- Lettertype: Futura als die op de computer staat, anders Poppins (vrij lettertype, in `portfolio/fonts`).
+
 ## Online zetten
 
 Cloudflare Pages, gekoppeld aan deze repository. Geen bouwcommando; de map is de root (`/`).

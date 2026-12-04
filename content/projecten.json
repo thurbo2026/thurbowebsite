@@ -167,13 +167,15 @@
           "bijsnijden": "0 4.6 99.9 100",
           "naast_omschrijving": false,
           "bijschrift": "Sfeerimpressie binnentuin",
-          "bijschrift_en": "Atmosphere, inner garden"
+          "bijschrift_en": "Atmosphere, inner garden",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/crb-ontvangst.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Sfeerimpressie ontvangst en condoleance",
-          "bijschrift_en": "Atmosphere, reception and condolence"
+          "bijschrift_en": "Atmosphere, reception and condolence",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/vm-3.jpg",
@@ -211,7 +213,8 @@
           "beeld": "/img/crb-plattegrond-bg.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Plattegrond begane grond, 1:200",
-          "bijschrift_en": "Ground floor plan, 1:200"
+          "bijschrift_en": "Ground floor plan, 1:200",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/crb-plattegrond-1.jpg",
@@ -223,7 +226,8 @@
           "beeld": "/img/crb-doorsneden.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Doorsneden en klimaatontwerp, 1:200",
-          "bijschrift_en": "Sections and climate design, 1:200"
+          "bijschrift_en": "Sections and climate design, 1:200",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/crb-draagconstructie.jpg",
@@ -242,13 +246,15 @@
           "beeld": "/img/crb-detail-1.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Detail 1 dakrand-kozijn, 1:5",
-          "bijschrift_en": "Detail 1 roof edge and window frame, 1:5"
+          "bijschrift_en": "Detail 1 roof edge and window frame, 1:5",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/crb-detail-2.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Detail 2 kozijn-wand, 1:5",
-          "bijschrift_en": "Detail 2 window frame and wall, 1:5"
+          "bijschrift_en": "Detail 2 window frame and wall, 1:5",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/crb-detail-3.jpg",
@@ -403,13 +409,15 @@
           "beeld": "/img/ba-maquette-1.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Fragmentmaquette 1:25, twee woningtypes gestapeld",
-          "bijschrift_en": "Fragment model 1:25, two dwelling types stacked"
+          "bijschrift_en": "Fragment model 1:25, two dwelling types stacked",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/ba-maquette-2.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Fragmentmaquette 1:25, gevel van gevouwen golfplaat",
-          "bijschrift_en": "Fragment model 1:25, facade of folded corrugated sheet"
+          "bijschrift_en": "Fragment model 1:25, facade of folded corrugated sheet",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/ba-maquette-3.jpg",
@@ -421,7 +429,8 @@
           "beeld": "/img/hhh-maquette-zitplaats.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Fragmentmaquette 1:25, zitplaats in het raamkozijn",
-          "bijschrift_en": "Fragment model 1:25, seat in the window frame"
+          "bijschrift_en": "Fragment model 1:25, seat in the window frame",
+          "in_portfolio": true
         }
       ],
       "tekeningen": [
@@ -435,7 +444,8 @@
           "beeld": "/img/hhh-configuratie.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Configuratie woningtypes: type A, type B, basistype, buitenruimte, draagstructuur en basisconfiguratie",
-          "bijschrift_en": "Configuration of dwelling types: type A, type B, basic type, outdoor space, structure and basic configuration"
+          "bijschrift_en": "Configuration of dwelling types: type A, type B, basic type, outdoor space, structure and basic configuration",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/hhh-masterplan.jpg",
@@ -465,7 +475,8 @@
           "beeld": "/img/hhh-woning-1.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Woningplattegronden gezinnen, begane grond tot +2, 1:100",
-          "bijschrift_en": "Family dwelling plans, ground floor to +2, 1:100"
+          "bijschrift_en": "Family dwelling plans, ground floor to +2, 1:100",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/hhh-woning-2.jpg",
@@ -489,7 +500,8 @@
           "beeld": "/img/hhh-doorsnede.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Doorsnede, 1:100",
-          "bijschrift_en": "Section, 1:100"
+          "bijschrift_en": "Section, 1:100",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/hhh-gevel-noord.jpg",
@@ -501,7 +513,8 @@
           "beeld": "/img/hhh-gevel-zuid.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Noordgevel, 1:100",
-          "bijschrift_en": "North facade, 1:100"
+          "bijschrift_en": "North facade, 1:100",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/hhh-schets-entree.jpg",
@@ -519,7 +532,8 @@
           "beeld": "/img/hhh-gevelfragment-20.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Ingekleurd gevelfragment, 1:20",
-          "bijschrift_en": "Coloured facade fragment, 1:20"
+          "bijschrift_en": "Coloured facade fragment, 1:20",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/hhh-poster-1.jpg",
@@ -638,7 +652,8 @@
           "beeld": "/img/ucph-fietsstraat.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Impressie van de nieuwe fietsstraat",
-          "bijschrift_en": "Impression of the new cycle street"
+          "bijschrift_en": "Impression of the new cycle street",
+          "in_portfolio": true
         }
       ],
       "tekeningen": [
@@ -698,7 +713,8 @@
           "bijsnijden": "0 3 100 87.5",
           "naast_omschrijving": false,
           "bijschrift": "Masterplan na 70 jaar, 1:2000",
-          "bijschrift_en": "Masterplan after 70 years, 1:2000"
+          "bijschrift_en": "Masterplan after 70 years, 1:2000",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/ucph-krakas-impressie.jpg",
@@ -710,13 +726,15 @@
           "beeld": "/img/ucph-krakas-plan.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Plan Krakas Plads",
-          "bijschrift_en": "Plan of Krakas Plads"
+          "bijschrift_en": "Plan of Krakas Plads",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/ucph-krakas-doorsneden.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Doorsneden Krakas Plads",
-          "bijschrift_en": "Sections of Krakas Plads"
+          "bijschrift_en": "Sections of Krakas Plads",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/ucph-haraldspark-impressie.jpg",
@@ -767,7 +785,8 @@
           "beeld": "/img/gouda-impressie.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Impressie van het energielandschap: zonnevelden en windturbines op vernatte polder",
-          "bijschrift_en": "Impression of the energy landscape: solar fields and wind turbines on a rewetted polder"
+          "bijschrift_en": "Impression of the energy landscape: solar fields and wind turbines on a rewetted polder",
+          "in_portfolio": true
         }
       ],
       "tekeningen": [
@@ -781,7 +800,8 @@
           "beeld": "/img/gouda-visie-regio.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Visiekaart energietransitie in de regio",
-          "bijschrift_en": "Vision map of the energy transition in the region"
+          "bijschrift_en": "Vision map of the energy transition in the region",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/gouda-visie-stad.jpg",
@@ -948,19 +968,22 @@
           "beeld": "/img/bt-render-1.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Impressie beeldentuin",
-          "bijschrift_en": "Impression of the sculpture garden"
+          "bijschrift_en": "Impression of the sculpture garden",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/bt-render-2.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Impressie wanden en openingen",
-          "bijschrift_en": "Impression of walls and openings"
+          "bijschrift_en": "Impression of walls and openings",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/bt-renders.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Impressies",
-          "bijschrift_en": "Impressions"
+          "bijschrift_en": "Impressions",
+          "in_portfolio": true
         }
       ],
       "tekst": "Een verdiepte beeldentuin in Den Haag, ontworpen met het parametrische programma Grasshopper. De tuin brengt de bezoeker van straatniveau naar de entree op niveau -1. Bewust geplaatste wanden, smalle of juist grote openingen, trappen en plateaus vormen een reeks ruimtes die elk een eigen sfeer hebben en de bezoeker uitnodigen verder te gaan. Twee complementaire kleuren geven samenhang en laten de schaduwen goed tot hun recht komen.",
@@ -1064,25 +1087,29 @@
           "beeld": "/img/vm-2.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Vormstudie",
-          "bijschrift_en": "Form study"
+          "bijschrift_en": "Form study",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/vm-1.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Maquette in tentoonstellingsruimte",
-          "bijschrift_en": "Model in exhibition space"
+          "bijschrift_en": "Model in exhibition space",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/vm-3.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Lichtstudie crematorium",
-          "bijschrift_en": "Light study crematorium"
+          "bijschrift_en": "Light study crematorium",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/vm-4.jpg",
           "naast_omschrijving": false,
           "bijschrift": "Vormstudie",
-          "bijschrift_en": "Form study"
+          "bijschrift_en": "Form study",
+          "in_portfolio": true
         },
         {
           "beeld": "/img/vm-5.jpg",
