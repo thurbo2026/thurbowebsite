@@ -15,6 +15,7 @@ from PIL import Image
 ap = argparse.ArgumentParser()
 ap.add_argument("--wie", default="Beau")
 ap.add_argument("--uit", default="portfolio.pdf")
+ap.add_argument("--taal", default="en", choices=["en", "nl"])
 ap.add_argument("--chrome", default=shutil.which("google-chrome") or shutil.which("chromium") or "google-chrome")
 args = ap.parse_args()
 
@@ -30,7 +31,22 @@ load = lambda f: json.load(open(os.path.join(REPO, f), encoding="utf-8"))
 
 projecten = [p for p in load("content/projecten.json")["projecten"] if WIE in (p.get("ontworpen_door") or [])]
 ander = load("content/ander-werk.json")["andere_werken"]
-cv = load("portfolio/cv.json").get(WIE.lower())
+TAAL = args.taal
+_cv = load("portfolio/cv.json").get(WIE.lower())
+cv = dict(_cv, **_cv.get(TAAL, {})) if _cv else None
+T = {
+    "en": dict(year="Year", location="Location", brief="Brief", tutors="Tutors", team="Team", scale="drawn at scale",
+               own="own work", photo="Photography", other="Other work", contents="CONTENTS", project="PROJECT", pages="pages",
+               yr="year", sub1="CV &amp; SELECTED WORKS", sub2="ARCHITECTURE &amp; URBANISM", edu="EDUCATION", work="WORK EXPERIENCE",
+               langs="LANGUAGES", extra="EXTRACURRICULAR ACTIVITIES", dob="DATE OF BIRTH", phone="PHONE", loc="LOCATION"),
+    "nl": dict(year="Jaar", location="Locatie", brief="Opgave", tutors="Begeleiding", team="Team", scale="gemaakt op schaal",
+               own="eigen werk", photo="Fotografie", other="Overig werk", contents="INHOUDS<br>OPGAVE", project="PROJECT", pages="pagina",
+               yr="jaar", sub1="CV &amp; GESELECTEERDE WERKEN", sub2="ARCHITECTUUR &amp; STEDENBOUW", edu="OPLEIDINGEN", work="WERKERVARING",
+               langs="TALEN", extra="EXTRACURRICULAIRE ACTIVITEITEN", dob="GEBOORTEDATUM", phone="TELEFOON", loc="WOONPLAATS"),
+}[TAAL]
+def veld(o, k):
+    """Veld in de gekozen taal: Engels valt terug op Nederlands."""
+    return (o.get(k + "_en") or o.get(k)) if TAAL == "en" else o.get(k)
 
 # ---------- beelden ----------
 _cache = {}
@@ -46,11 +62,11 @@ def img(entry):
     im.thumbnail((1600, 1600))                      # houdt de pdf onder de 10 MB
     out = os.path.join(WORK, f"{len(_cache):03d}.jpg")
     im.save(out, quality=72, optimize=True, progressive=True)
-    cap = entry.get("bijschrift_en") or entry.get("bijschrift") or ""
+    cap = veld(entry, "bijschrift") or ""
     scale = ""
     m = re.search(r",\s*(1[:.]\s?\d+)\s*$", cap)
     if m:
-        scale, cap = "drawn at scale " + m.group(1).replace(".", ":"), cap[:m.start()]
+        scale, cap = T["scale"] + " " + m.group(1).replace(".", ":"), cap[:m.start()]
     _cache[key] = (out, im.size[0] / im.size[1], cap, scale)
     return _cache[key]
 
@@ -127,11 +143,11 @@ def split_text(t):
     return " ".join(sents[:k]), " ".join(sents[k:])
 
 def opener(p, imgs, side):
-    t_en = p.get("titel_en") or p["titel"]
-    intro, rest = split_text(p.get("portfolio_tekst_en") or p.get("tekst_en") or p.get("tekst"))
-    facts = [("Year", p.get("jaar")), ("Location", p.get("locatie_en") or p.get("locatie")), ("Brief", p.get("opgave_en") or p.get("opgave")),
-             ("Tutors", strip(p.get("bureau_of_begeleiding"))),
-             ("Team", p.get("ontwerpteam") if "," in (p.get("ontwerpteam") or "") else None)]
+    t_en = veld(p, "titel")
+    intro, rest = split_text(veld(p, "portfolio_tekst") or veld(p, "tekst"))
+    facts = [(T["year"], p.get("jaar")), (T["location"], veld(p, "locatie")), (T["brief"], veld(p, "opgave")),
+             (T["tutors"], strip(p.get("bureau_of_begeleiding"))),
+             (T["team"], p.get("ontwerpteam") if "," in (p.get("ontwerpteam") or "") else None)]
     fx = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in facts if v)
     figs = "".join(f'<div class="fi" style="flex:{1 / img(n)[1]:.3f} 1 0"><img src="file://{img(n)[0]}">'
                    f'<div class="c">{e(img(n)[2])}</div></div>' for n in imgs)
@@ -155,7 +171,7 @@ for p in projecten:
     if len(fotos) > 1 and img(fotos[0])[1] >= 1.2 and img(fotos[1])[1] >= 1.2:
         first.append(fotos[1]); rest.remove(fotos[1])
     halves.append(opener(p, first, side()))
-    t_en = p.get("titel_en") or p["titel"]
+    t_en = veld(p, "titel")
     for rows in paginate(rest):
         hdr = img(rows[0][0])[2]
         halves.append(page(rows_layout(rows), side(), header=hdr[:1].lower() + hdr[1:], project=t_en))
@@ -169,17 +185,17 @@ if photos:
     y0 = TOP + (H_AREA - nrows * h - (nrows - 1) * 10) / 2
     figs = "".join(figure(f, cx(0) + (i % cols) * (w + 10), y0 + (i // cols) * (h + 10), w, h, fit="cover", caption=False)
                    for i, f in enumerate(photos))
-    halves.append(page(figs, side(), header="own work", project="Photography"))
-    toc.append(("Photography", pageno[0], pageno[0], "", photos[0]))
+    halves.append(page(figs, side(), header=T["own"], project=T["photo"]))
+    toc.append((T["photo"], pageno[0], pageno[0], "", photos[0]))
 if len(halves) % 2:
     halves.append('<div class="half"></div>')
 
 # ---------- cover, cv, inhoud ----------
 naam = (cv["naam"] if cv else WIE).upper()
 cover = (f'<div class="single"><div class="cov"><span class="cl">PORTFOLIO {datetime.date.today().year}</span><span class="b">{e(naam)}</span>'
-         '<span class="cl b">CV &amp; SELECTED WORKS</span><span>ARCHITECTURE &amp; URBANISM</span></div></div>')
+         f'<span class="cl b">{T["sub1"]}</span><span>{T["sub2"]}</span></div></div>')
 back = (f'<div class="single"><div class="cov"><span class="cl b">PORTFOLIO {datetime.date.today().year}</span><span>{e(naam)}</span>'
-        '<span class="cl">CV &amp; SELECTED WORKS</span><span class="b">ARCHITECTURE &amp; URBANISM</span></div></div>')
+        f'<span class="cl">{T["sub1"]}</span><span class="b">{T["sub2"]}</span></div></div>')
 
 def entries(lst):
     return "".join(f'<div class="ent"><div class="eh"><b>{e(x["naam"].upper())}</b><span>{e(x.get("periode", ""))}</span></div>'
@@ -196,25 +212,25 @@ def bars(lst, grouped):
 
 spreads = []
 if cv:
-    details = [("DATE OF BIRTH", os.environ.get("GEBOORTEDATUM")), ("PHONE", os.environ.get("TELEFOON")), ("EMAIL", cv.get("email")),
-               ("WEBSITE", cv.get("website")), ("LOCATION", cv.get("woonplaats_en"))]
+    details = [(T["dob"], os.environ.get("GEBOORTEDATUM")), (T["phone"], os.environ.get("TELEFOON")), ("EMAIL", cv.get("email")),
+               ("WEBSITE", cv.get("website")), (T["loc"], cv.get("woonplaats"))]
     portret = (f'<img style="left:{cx(1)}mm;top:{M}mm;width:{COL}mm;height:{COL}mm;object-fit:cover" '
                f'src="file://{img({"beeld": cv["portret"]})[0]}">') if cv.get("portret") else ""
     cv_left = (f'<div style="position:absolute;left:{cx(0)}mm;top:70mm;width:{COL}mm"><h1 class="r">CV</h1>'
-               f'<div class="txt">{e(cv.get("intro_en", ""))}</div></div>{portret}'
+               f'<div class="txt">{e(cv.get("intro", ""))}</div></div>{portret}'
                f'<div style="position:absolute;left:{cx(1)}mm;top:106mm;width:{COL}mm"><h2>{e(naam)}</h2><dl class="det">'
                + "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in details if v) + "</dl></div>")
-    cv_right = (f'<div class="cvc" style="left:{M}mm;top:{M}mm;width:118mm"><h2>EDUCATION</h2>{entries(cv.get("opleidingen", []))}'
-                f'<h2 class="gap">WORK EXPERIENCE</h2>{entries(cv.get("werk", []))}</div>'
+    cv_right = (f'<div class="cvc" style="left:{M}mm;top:{M}mm;width:118mm"><h2>{T["edu"]}</h2>{entries(cv.get("opleidingen", []))}'
+                f'<h2 class="gap">{T["work"]}</h2>{entries(cv.get("werk", []))}</div>'
                 f'<div class="cvc" style="left:150mm;top:{M}mm;width:137mm"><h2>SOFTWARE</h2>{bars(cv.get("software", []), True)}'
-                f'<h2 class="gap">LANGUAGES</h2>{bars(cv.get("talen", []), False)}'
-                f'<h2 class="gap">EXTRACURRICULAR ACTIVITIES</h2>{entries(cv.get("nevenactiviteiten", []))}</div>')
+                f'<h2 class="gap">{T["langs"]}</h2>{bars(cv.get("talen", []), False)}'
+                f'<h2 class="gap">{T["extra"]}</h2>{entries(cv.get("nevenactiviteiten", []))}</div>')
     spreads.append((page(cv_left, "L", number=False), page(cv_right, "R", number=False)))
 
 if len(toc) > 5:   # vijf plekken: de eerste vier projecten en de rest als "Other work"
     rest = toc[4:]
     jaren = sorted(j for *_, j, _ in rest if j)
-    toc = toc[:4] + [("Other work", rest[0][1], rest[-1][2], f"{jaren[0]} – {jaren[-1]}" if jaren else "", rest[0][4])]
+    toc = toc[:4] + [(T["other"], rest[0][1], rest[-1][2], f"{jaren[0]} – {jaren[-1]}" if jaren else "", rest[0][4])]
 slots = [("L", 1), ("L", 2), ("R", 0), ("R", 1), ("R", 2)]
 tl = tr = ""
 for (s, col), (name, a, b, yr, th) in zip(slots, toc):
@@ -223,8 +239,8 @@ for (s, col), (name, a, b, yr, th) in zip(slots, toc):
            f'<div class="g">{e(yr)}</div></div>')
     if s == "L": tl += blk
     else: tr += blk
-toc_left = (f'<h1 class="r" style="position:absolute;left:{cx(0)}mm;width:{COL}mm;top:166mm">CONTENTS</h1>'
-            f'<div class="tl r" style="left:{cx(0)}mm;width:{COL}mm"><b>PROJECT</b><div>pages</div><div class="g">year</div></div>' + tl)
+toc_left = (f'<h1 class="r" style="position:absolute;left:{cx(0)}mm;width:{COL}mm;top:166mm">{T["contents"]}</h1>'
+            f'<div class="tl r" style="left:{cx(0)}mm;width:{COL}mm"><b>{T["project"]}</b><div>{T["pages"]}</div><div class="g">{T["yr"]}</div></div>' + tl)
 spreads.append((page(toc_left, "L", number=False), page(tr, "R", number=False)))
 spreads += [tuple(halves[i:i + 2]) for i in range(0, len(halves), 2)]
 body = cover + "".join(f'<div class="spread">{"".join(s)}</div>' for s in spreads) + back
@@ -270,7 +286,7 @@ h2{{font-size:12.5pt;line-height:1.2;margin-bottom:3.5mm}} h2.gap{{margin-top:11
 .lv{{text-align:right}}
 .tl{{position:absolute;top:198mm;text-align:center;font-size:9.6pt;line-height:1.7}} .tl.r{{text-align:right}} .g{{color:#999}}
 """
-doc = f"<!doctype html><html lang=en><head><meta charset=utf-8><style>{css}</style></head><body>{body}</body></html>"
+doc = f"<!doctype html><html lang={TAAL}><head><meta charset=utf-8><style>{css}</style></head><body>{body}</body></html>"
 hp = os.path.join(WORK, "portfolio.html"); open(hp, "w", encoding="utf-8").write(doc)
 subprocess.run([args.chrome, "--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer",
                 "--allow-file-access-from-files", f"--print-to-pdf={os.path.abspath(args.uit)}", "file://" + hp],

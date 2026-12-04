@@ -1,5 +1,5 @@
 # Maakt de PDF-portfolio, alleen als je erom vraagt:
-# GitHub > tabblad Actions > "Portfolio maken" > Run workflow (kies wie) > groene knop.
+# GitHub > tabblad Actions > "Portfolio maken" > Run workflow (kies wie en taal) > groene knop.
 # Na een minuut of twee staat de PDF onderaan de run onder "Artifacts" (zip met de PDF erin).
 # Telefoon en geboortedatum komen uit de secrets BEAU_TELEFOON en BEAU_GEBOORTEDATUM
 # (Settings > Secrets and variables > Actions), omdat de repository openbaar is.
@@ -12,6 +12,11 @@ on:
         type: choice
         options: [Beau, Thorben]
         default: Beau
+      taal:
+        description: Taal
+        type: choice
+        options: [Engels, Nederlands]
+        default: Engels
 permissions:
   contents: read
 jobs:
@@ -25,9 +30,9 @@ jobs:
           GEBOORTEDATUM: ${{ inputs.wie == 'Beau' && secrets.BEAU_GEBOORTEDATUM || secrets.THORBEN_GEBOORTEDATUM }}
         run: |
           pip install --quiet pillow
-          python3 portfolio/maak_portfolio.py --wie "${{ inputs.wie }}" --uit "Portfolio ${{ inputs.wie }}.pdf"
+          python3 portfolio/maak_portfolio.py --wie "${{ inputs.wie }}" --taal "${{ inputs.taal == 'Nederlands' && 'nl' || 'en' }}" --uit "Portfolio ${{ inputs.wie }} ${{ inputs.taal }}.pdf"
       - uses: actions/upload-artifact@v4
         with:
-          name: Portfolio ${{ inputs.wie }}
-          path: Portfolio ${{ inputs.wie }}.pdf
+          name: Portfolio ${{ inputs.wie }} ${{ inputs.taal }}
+          path: Portfolio ${{ inputs.wie }} ${{ inputs.taal }}.pdf
           retention-days: 2
