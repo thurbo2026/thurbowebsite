@@ -1,0 +1,33 @@
+# Maakt de PDF-portfolio, alleen als je erom vraagt:
+# GitHub > tabblad Actions > "Portfolio maken" > Run workflow (kies wie) > groene knop.
+# Na een minuut of twee staat de PDF onderaan de run onder "Artifacts" (zip met de PDF erin).
+# Telefoon en geboortedatum komen uit de secrets BEAU_TELEFOON en BEAU_GEBOORTEDATUM
+# (Settings > Secrets and variables > Actions), omdat de repository openbaar is.
+name: Portfolio maken
+on:
+  workflow_dispatch:
+    inputs:
+      wie:
+        description: Van wie?
+        type: choice
+        options: [Beau, Thorben]
+        default: Beau
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PDF maken
+        env:
+          TELEFOON: ${{ inputs.wie == 'Beau' && secrets.BEAU_TELEFOON || secrets.THORBEN_TELEFOON }}
+          GEBOORTEDATUM: ${{ inputs.wie == 'Beau' && secrets.BEAU_GEBOORTEDATUM || secrets.THORBEN_GEBOORTEDATUM }}
+        run: |
+          pip install --quiet pillow
+          python3 portfolio/maak_portfolio.py --wie "${{ inputs.wie }}" --uit "Portfolio ${{ inputs.wie }}.pdf"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Portfolio ${{ inputs.wie }}
+          path: Portfolio ${{ inputs.wie }}.pdf
+          retention-days: 2

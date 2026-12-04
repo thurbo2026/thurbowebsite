@@ -62,6 +62,9 @@ content:
       - name: naast_omschrijving
         label: "Naast omschrijving (dit beeld komt rechts naast de tekst; kies er één per project, leeg = feiten links en tekst rechts)"
         type: boolean
+      - name: in_portfolio
+        label: "In portfolio (aangevinkt = komt in de PDF-portfolio; de volgorde hier is de volgorde in de PDF)"
+        type: boolean
       - name: bijschrift
         label: Bijschrift
         type: string
@@ -85,6 +88,9 @@ content:
       - name: naast_omschrijving
         label: "Naast omschrijving (dit beeld komt rechts naast de tekst; kies er één per project, leeg = feiten links en tekst rechts)"
         type: boolean
+      - name: in_portfolio
+        label: "In portfolio (aangevinkt = komt in de PDF-portfolio; de volgorde hier is de volgorde in de PDF)"
+        type: boolean
       - name: bijschrift
         label: Bijschrift
         type: string
@@ -96,6 +102,9 @@ content:
       type: text
     - name: tekst_en
       label: "Projecttekst EN (leeg laten: wordt vanzelf vertaald) (link: [word](https://address))"
+      type: text
+    - name: portfolio_tekst_en
+      label: "Portfoliotekst EN (kort, voor de PDF-portfolio; leeg = de Engelse projecttekst)"
       type: text
     - name: jaar
       label: Jaar
@@ -175,6 +184,9 @@ content:
     - name: titel_en
       label: "Titel EN (leeg laten: wordt vanzelf vertaald)"
       type: string
+    - name: in_portfolio
+      label: "In portfolio (aangevinkt = komt op de fotopagina van de PDF-portfolio, max. 12)"
+      type: boolean
     - name: bijschrift
       label: "Bijschrift (bijv. collage, foto, maquette)"
       type: string
@@ -600,6 +612,128 @@ content:
     - name: tekst_en
       label: "Tekst EN (leeg laten: wordt vanzelf vertaald)"
       type: text
+- name: portfolio-cv
+  label: Portfolio-cv (alleen voor de PDF)
+  type: file
+  path: portfolio/cv.json
+  format: json
+  fields:
+  - name: beau
+    label: "Beau (telefoon en geboortedatum staan niet hier maar als secret op GitHub, omdat deze repository openbaar is)"
+    type: object
+    fields:
+    - name: naam
+      label: Naam
+      type: string
+    - name: portret
+      label: Portretfoto
+      type: image
+    - name: intro_en
+      label: Introductie (Engels)
+      type: text
+    - name: email
+      label: E-mail
+      type: string
+    - name: website
+      label: Website
+      type: string
+    - name: woonplaats_en
+      label: Woonplaats (Engels)
+      type: string
+    - name: opleidingen
+      label: Opleidingen
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{naam} {periode}"
+      fields:
+      - name: naam
+        label: Naam
+        type: string
+      - name: periode
+        label: Periode (bijv. Sep 2021 – Feb 2025)
+        type: string
+      - name: rol
+        label: Opleiding of functie (schuin gedrukt)
+        type: string
+      - name: regels
+        label: Regels eronder (één per regel)
+        type: text
+    - name: werk
+      label: Werkervaring
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{naam} {periode}"
+      fields:
+      - name: naam
+        label: Naam
+        type: string
+      - name: periode
+        label: Periode (bijv. Sep 2021 – Feb 2025)
+        type: string
+      - name: rol
+        label: Opleiding of functie (schuin gedrukt)
+        type: string
+      - name: regels
+        label: Regels eronder (één per regel)
+        type: text
+    - name: nevenactiviteiten
+      label: Extracurriculaire activiteiten
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{naam} {periode}"
+      fields:
+      - name: naam
+        label: Naam
+        type: string
+      - name: periode
+        label: Periode (bijv. Sep 2021 – Feb 2025)
+        type: string
+      - name: rol
+        label: Opleiding of functie (schuin gedrukt)
+        type: string
+      - name: regels
+        label: Regels eronder (één per regel)
+        type: text
+    - name: software
+      label: Software (balkje 0–100)
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{naam}"
+      fields:
+      - name: groep
+        label: Groep (bijv. 3D modelling)
+        type: string
+      - name: naam
+        label: Programma
+        type: string
+      - name: niveau
+        label: Niveau (0–100)
+        type: number
+    - name: talen
+      label: Talen (balkje 0–100)
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{naam}"
+      fields:
+      - name: naam
+        label: Taal
+        type: string
+      - name: niveau
+        label: Niveau (0–100)
+        type: number
+      - name: label
+        label: Label (bijv. C1)
+        type: string
 - name: instellingen
   label: Instellingen
   type: file
