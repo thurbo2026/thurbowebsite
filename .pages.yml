@@ -103,6 +103,9 @@ content:
     - name: tekst_en
       label: "Projecttekst EN (leeg laten: wordt vanzelf vertaald) (link: [word](https://address))"
       type: text
+    - name: portfolio_tekst
+      label: "Portfoliotekst NL (kort, voor de Nederlandse PDF-portfolio; leeg = de projecttekst)"
+      type: text
     - name: portfolio_tekst_en
       label: "Portfoliotekst EN (kort, voor de PDF-portfolio; leeg = de Engelse projecttekst)"
       type: text
@@ -628,112 +631,220 @@ content:
     - name: portret
       label: Portretfoto
       type: image
-    - name: intro_en
-      label: Introductie (Engels)
-      type: text
     - name: email
       label: E-mail
       type: string
     - name: website
       label: Website
       type: string
-    - name: woonplaats_en
-      label: Woonplaats (Engels)
-      type: string
-    - name: opleidingen
-      label: Opleidingen
+    - name: en
+      label: Engelse versie
       type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: "{naam} {periode}"
       fields:
-      - name: naam
-        label: Naam
-        type: string
-      - name: periode
-        label: Periode (bijv. Sep 2021 – Feb 2025)
-        type: string
-      - name: rol
-        label: Opleiding of functie (schuin gedrukt)
-        type: string
-      - name: regels
-        label: Regels eronder (één per regel)
+      - name: intro
+        label: Introductie
         type: text
-    - name: werk
-      label: Werkervaring
+      - name: woonplaats
+        label: Woonplaats
+        type: string
+      - name: opleidingen
+        label: Opleidingen
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Naam
+          type: string
+        - name: periode
+          label: Periode
+          type: string
+        - name: rol
+          label: Opleiding of functie (schuin gedrukt)
+          type: string
+        - name: regels
+          label: Regels eronder (één per regel)
+          type: text
+      - name: werk
+        label: Werkervaring
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Naam
+          type: string
+        - name: periode
+          label: Periode
+          type: string
+        - name: rol
+          label: Opleiding of functie (schuin gedrukt)
+          type: string
+        - name: regels
+          label: Regels eronder (één per regel)
+          type: text
+      - name: nevenactiviteiten
+        label: Extracurriculaire activiteiten
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Naam
+          type: string
+        - name: periode
+          label: Periode
+          type: string
+        - name: rol
+          label: Opleiding of functie (schuin gedrukt)
+          type: string
+        - name: regels
+          label: Regels eronder (één per regel)
+          type: text
+      - name: software
+        label: Software (balkje 0–100)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: groep
+          label: Groep (bijv. 3D modelling)
+          type: string
+        - name: naam
+          label: Programma
+          type: string
+        - name: niveau
+          label: Niveau (0–100)
+          type: number
+      - name: talen
+        label: Talen (balkje 0–100)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Taal
+          type: string
+        - name: niveau
+          label: Niveau (0–100)
+          type: number
+        - name: label
+          label: Label (bijv. C1)
+          type: string
+    - name: nl
+      label: Nederlandse versie
       type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: "{naam} {periode}"
       fields:
-      - name: naam
-        label: Naam
-        type: string
-      - name: periode
-        label: Periode (bijv. Sep 2021 – Feb 2025)
-        type: string
-      - name: rol
-        label: Opleiding of functie (schuin gedrukt)
-        type: string
-      - name: regels
-        label: Regels eronder (één per regel)
+      - name: intro
+        label: Introductie
         type: text
-    - name: nevenactiviteiten
-      label: Extracurriculaire activiteiten
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: "{naam} {periode}"
-      fields:
-      - name: naam
-        label: Naam
+      - name: woonplaats
+        label: Woonplaats
         type: string
-      - name: periode
-        label: Periode (bijv. Sep 2021 – Feb 2025)
-        type: string
-      - name: rol
-        label: Opleiding of functie (schuin gedrukt)
-        type: string
-      - name: regels
-        label: Regels eronder (één per regel)
-        type: text
-    - name: software
-      label: Software (balkje 0–100)
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: "{naam}"
-      fields:
-      - name: groep
-        label: Groep (bijv. 3D modelling)
-        type: string
-      - name: naam
-        label: Programma
-        type: string
-      - name: niveau
-        label: Niveau (0–100)
-        type: number
-    - name: talen
-      label: Talen (balkje 0–100)
-      type: object
-      list:
-        collapsible:
-          collapsed: true
-          summary: "{naam}"
-      fields:
-      - name: naam
-        label: Taal
-        type: string
-      - name: niveau
-        label: Niveau (0–100)
-        type: number
-      - name: label
-        label: Label (bijv. C1)
-        type: string
+      - name: opleidingen
+        label: Opleidingen
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Naam
+          type: string
+        - name: periode
+          label: Periode
+          type: string
+        - name: rol
+          label: Opleiding of functie (schuin gedrukt)
+          type: string
+        - name: regels
+          label: Regels eronder (één per regel)
+          type: text
+      - name: werk
+        label: Werkervaring
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Naam
+          type: string
+        - name: periode
+          label: Periode
+          type: string
+        - name: rol
+          label: Opleiding of functie (schuin gedrukt)
+          type: string
+        - name: regels
+          label: Regels eronder (één per regel)
+          type: text
+      - name: nevenactiviteiten
+        label: Extracurriculaire activiteiten
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Naam
+          type: string
+        - name: periode
+          label: Periode
+          type: string
+        - name: rol
+          label: Opleiding of functie (schuin gedrukt)
+          type: string
+        - name: regels
+          label: Regels eronder (één per regel)
+          type: text
+      - name: software
+        label: Software (balkje 0–100)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: groep
+          label: Groep (bijv. 3D modelling)
+          type: string
+        - name: naam
+          label: Programma
+          type: string
+        - name: niveau
+          label: Niveau (0–100)
+          type: number
+      - name: talen
+        label: Talen (balkje 0–100)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{naam}"
+        fields:
+        - name: naam
+          label: Taal
+          type: string
+        - name: niveau
+          label: Niveau (0–100)
+          type: number
+        - name: label
+          label: Label (bijv. C1)
+          type: string
 - name: instellingen
   label: Instellingen
   type: file
